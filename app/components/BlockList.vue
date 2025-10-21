@@ -7,11 +7,18 @@
   </div>
 </template>
 <script>
-import { BlockRichText, BlockImages } from "#components";
+import {
+  BlockRichText,
+  BlockImages,
+  BlockVideo,
+  BlockButton,
+} from "#components";
 export default {
   components: {
     BlockRichText,
     BlockImages,
+    BlockVideo,
+    BlockButton,
   },
   props: {
     blocks: Array,
