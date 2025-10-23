@@ -12,6 +12,8 @@ import {
   BlockImages,
   BlockVideo,
   BlockButton,
+  BlockCustomElement,
+  AnimationVesterland,
 } from "#components";
 export default {
   components: {
@@ -19,6 +21,8 @@ export default {
     BlockImages,
     BlockVideo,
     BlockButton,
+    BlockCustomElement,
+    AnimationVesterland,
   },
   props: {
     blocks: Array,

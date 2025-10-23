@@ -3,17 +3,17 @@
   <div v-else>Unknown custom component: {{ item.customComponent }}</div>
 </template>
 
-<script lang="ts" setup>
+<script setup>
 import { AnimationVesterland } from "#components";
 
-const props = defineProps<{
+const props = defineProps({
   item: {
-    customComponent: string;
-    [key: string]: any;
-  };
-}>();
+    type: Object,
+    required: true,
+  },
+});
 
-const customComponentMap: Record<string, any> = {
+const customComponentMap = {
   AnimationVesterland,
 };
 
