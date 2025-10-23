@@ -1,23 +1,27 @@
 <template>
-  <component v-if="CustomComponent" :is="CustomComponent" v-bind="item" />
-  <div v-else>Unknown custom component: {{ item.customComponent }}</div>
+  <Component
+    v-if="item.customComponent"
+    :is="
+      item.customComponent.charAt(0).toUpperCase() +
+      item.customComponent.slice(1)
+    "
+    v-bind="item"
+  />
+  <div v-else>No custom component specified</div>
 </template>
 
-<script setup>
+<script>
 import { AnimationVesterland } from "#components";
 
-const props = defineProps({
-  item: {
-    type: Object,
-    required: true,
+export default {
+  components: {
+    AnimationVesterland,
   },
-});
-
-const customComponentMap = {
-  AnimationVesterland,
+  props: {
+    item: {
+      type: Object,
+      required: true,
+    },
+  },
 };
-
-const CustomComponent = computed(() => {
-  return customComponentMap[props.item.customComponent] || null;
-});
 </script>
