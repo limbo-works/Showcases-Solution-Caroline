@@ -21,39 +21,39 @@
 const rectangles = [
   {
     color: "pink",
-    x: 82, // vh
+    x: 147, // vh
     y: 0,
-    width: 24,
-    height: 8,
-    parallax: 0.5,
+    width: 33,
+    height: 11,
+    parallax: 0.3,
   },
   {
     color: "green",
-    x: 40,
-    y: 15,
-    width: 20,
-    height: 3,
+    x: 92,
+    y: 14.5,
+    width: 33,
+    height: 4.3,
     parallax: 0.9,
   },
   {
     color: "red",
-    x: 54,
-    y: 17,
-    width: 7,
-    height: 4,
-    parallax: 0.3,
+    x: 97,
+    y: 18.8,
+    width: 12,
+    height: 5.6,
+    parallax: 0.5,
   },
   {
     color: "blue",
-    x: 60,
-    y: 60,
-    width: 26,
+    x: 184,
+    y: 70,
+    width: 22,
     height: 1.8,
     parallax: 0.6,
   },
   {
     color: "pink",
-    x: 5,
+    x: 0,
     y: 40,
     width: 11,
     height: 2,
@@ -71,17 +71,14 @@ const updateItemPosition = (rect, index) => {
   const itemX = (rect.x * viewportHeight.value) / 100;
   const itemW = (rect.width * viewportHeight.value) / 100;
 
-  const viewboxWidth = viewportWidth.value + itemW;
+  const buffer = itemW + 100;
+  const viewboxWidth = viewportWidth.value + buffer;
   const parallaxOffset = offset.value * rect.parallax;
   const itemPosition = itemX + parallaxOffset;
-  const itemPositionX = ((itemPosition + itemW) % viewboxWidth) - itemW;
 
-  // const itemX = rect.x;
-  // const parallaxOffset = offset.value * rect.parallax;
-  // const itemPosition = itemX + parallaxOffset;
-  // const viewboxWidth = viewportWidth.value + 200 + rect.width;
-
-  // let itemPositionX = ((itemPosition + rect.width) % viewboxWidth) - rect.width;
+  // negative modulo handling
+  const itemPositionX =
+    (((itemPosition % viewboxWidth) + viewboxWidth) % viewboxWidth) - buffer;
 
   return itemPositionX;
 };
@@ -98,6 +95,7 @@ const onResize = () => {
 
 onMounted(() => {
   viewportWidth.value = window.innerWidth;
+  viewportHeight.value = window.innerHeight;
   window.addEventListener("scroll", onScroll);
   window.addEventListener("resize", onResize);
 });

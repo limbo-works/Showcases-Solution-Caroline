@@ -11,11 +11,12 @@
 </template>
 
 <script>
-import { AnimationVesterland } from "#components";
+import { AnimationVesterland, BgColorsVesterland } from "#components";
 
 export default {
   components: {
     AnimationVesterland,
+    BgColorsVesterland,
   },
   props: {
     item: {

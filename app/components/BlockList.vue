@@ -1,5 +1,5 @@
 <template>
-  <div v-for="(block, index) in blocks" :key="index" class="my-10">
+  <div v-for="(block, index) in blocks" :key="index" class="mt-10">
     <Component
       :is="block.collection.charAt(0).toUpperCase() + block.collection.slice(1)"
       :item="block.item"
@@ -13,7 +13,9 @@ import {
   BlockVideo,
   BlockButton,
   BlockCustomElement,
-  AnimationVesterland,
+  DecorativeVesterland,
+  ParallaxSliderVesterland,
+  PageHeroVesterland,
 } from "#components";
 export default {
   components: {
@@ -22,7 +24,9 @@ export default {
     BlockVideo,
     BlockButton,
     BlockCustomElement,
-    AnimationVesterland,
+    DecorativeVesterlandVesterland,
+    ParallaxSliderVesterland,
+    PageHeroVesterland,
   },
   props: {
     blocks: Array,
