@@ -1,6 +1,6 @@
 <template>
   <div class="p-page">
-    <div class="mx-auto w-10col py-15vh"></div>
+    <div class="mx-auto"></div>
     <BlockList :blocks="page.blocks" />
   </div>
 </template>
@@ -20,6 +20,7 @@ const res = await getItems({
     fields: [
       "*",
       "blocks.item.*",
+      "blocks.*.images.*",
       "blocks.*.images.item.*",
       "blocks.*.images.item.image.*",
     ],
