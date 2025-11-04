@@ -5,7 +5,13 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   modules: ["@unocss/nuxt", "@nuxt/image", "nuxt-directus"],
+  app: {
+    head: {
+      meta: [{ name: "format-detection", content: "telephone=no" }],
+    },
+  },
   directus: {
     url: "https://dev-limbo-lite-be.azurewebsites.net/",
   },
+  css: [fileURLToPath(new URL("./app/assets/main.css", import.meta.url))],
 });
