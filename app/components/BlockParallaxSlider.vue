@@ -30,10 +30,10 @@ const props = defineProps({
 const sliderRef = ref(null);
 const mediaRefs = ref([]);
 
-const parallaxOffsets = ref([0, 0, 0]);
-const isInView = ref(false);
+const initialPositions = [200, 1100, -200];
+const parallaxOffsets = ref([...initialPositions]);
 
-const initialOffsets = [0, 1000, -200];
+const isInView = ref(false);
 
 const mediaItems = ref([
   "/assets/testslider/forside-mobil.jpg",
@@ -50,29 +50,24 @@ const handleScroll = () => {
   if (!isInView.value || !sliderRef.value) return;
 
   const rect = sliderRef.value.getBoundingClientRect();
-  const startOffset = 500;
-  const adjustedTop = rect.top - startOffset;
 
   const scrollProgress = Math.max(
     0,
     Math.min(
       1,
-      (window.innerHeight - adjustedTop) /
-        (window.innerHeight + rect.height + startOffset)
+      (window.innerHeight - rect.top) / (window.innerHeight + rect.height)
     )
   );
 
-  const speeds = [0.6, 2.5, 0.1];
+  const speeds = [1, 3.5, 0.3];
 
   speeds.forEach((speed, index) => {
     parallaxOffsets.value[index] =
-      initialOffsets[index] + -scrollProgress * window.innerHeight * speed;
+      initialPositions[index] + -scrollProgress * window.innerHeight * speed;
   });
 };
 
 onMounted(() => {
-  parallaxOffsets.value = [...initialOffsets];
-
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -98,7 +93,7 @@ onMounted(() => {
 <style scoped>
 .c-block-parallax-slider {
   width: 100vw;
-  height: 100vh;
+  height: 140vh;
   position: relative;
   background-color: #f04f41;
 }
@@ -108,8 +103,9 @@ onMounted(() => {
   justify-content: space-between;
   align-items: center;
   height: 100%;
-  padding: 0 15rem;
-  gap: 6rem;
+  padding-top: 30vh;
+  max-width: min(1200px, 80vw);
+  margin-inline: auto;
 }
 
 .media-slot {
