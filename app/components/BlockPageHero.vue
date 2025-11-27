@@ -1,40 +1,37 @@
 <template>
   <div class="c-block-page-hero">
-    <div
-      class="c-block-page-hero__video-container"
-      v-if="item?.video_background?.[0]"
-    >
+    <div class="c-block-page-hero__video-container" v-if="backgroundVideoId">
       <video
         autoplay
         loop
         muted
         class="c-block-page-hero__video c-block-page-hero__video--background"
-        :src="`https://dev-limbo-lite-be.azurewebsites.net/assets/${item.video_background[0].directus_files_id}`"
+        :src="`https://dev-limbo-lite-be.azurewebsites.net/assets/${backgroundVideoId}`"
         sizes="sm:10vw md:15vw lg:15vw"
       ></video>
     </div>
 
     <div
       class="c-block-page-hero__video-container c-block-page-hero__video--foreground"
-      v-if="item?.video_foreground?.[0]"
+      v-if="foregroundVideoId"
     >
       <video
         autoplay
         loop
         muted
         class="c-block-page-hero__video"
-        :src="`https://dev-limbo-lite-be.azurewebsites.net/assets/${item.video_foreground[0].directus_files_id}`"
+        :src="`https://dev-limbo-lite-be.azurewebsites.net/assets/${foregroundVideoId}`"
         sizes="sm:10vw md:15vw lg:15vw"
       ></video>
     </div>
     <!-- left title -->
     <h1 class="c-block-page-hero__title c-block-page-hero__title--left">
-      {{ item?.title }}
+      {{ item?.title_hero }}
     </h1>
 
     <!-- right title -->
     <h1 class="c-block-page-hero__title c-block-page-hero__title--right">
-      {{ item?.title }}
+      {{ item?.title_hero }}
     </h1>
 
     <!-- button -->
@@ -53,6 +50,48 @@
 const props = defineProps({
   item: Object,
 });
+
+const backgroundVideoId = computed(() => {
+  const video = props.item?.video_background?.[0];
+  if (!video) return null;
+
+  if (typeof video === "object" && video !== null) {
+    if (video.directus_files_id) {
+      return video.directus_files_id;
+    }
+    if (video.id) {
+      return video.id;
+    }
+    return null;
+  }
+
+  if (typeof video === "string" || typeof video === "number") {
+    return String(video);
+  }
+
+  return null;
+});
+
+const foregroundVideoId = computed(() => {
+  const video = props.item?.video_foreground?.[0];
+  if (!video) return null;
+
+  if (typeof video === "object" && video !== null) {
+    if (video.directus_files_id) {
+      return video.directus_files_id;
+    }
+    if (video.id) {
+      return video.id;
+    }
+    return null;
+  }
+
+  if (typeof video === "string" || typeof video === "number") {
+    return String(video);
+  }
+
+  return null;
+});
 </script>
 
 <style>
@@ -63,6 +102,7 @@ const props = defineProps({
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 2;
 }
 
 .c-block-page-hero__video-container {
