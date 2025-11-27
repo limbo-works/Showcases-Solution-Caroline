@@ -1,8 +1,6 @@
 <template>
-  <div class="p-page">
-    <div class="mx-auto"></div>
-    <BlockList :blocks="page.blocks" />
-  </div>
+  <PageLayoutShowcase class="d-article-page" v-bind="{ ...page }">
+  </PageLayoutShowcase>
 </template>
 
 <script setup>
@@ -19,10 +17,18 @@ const res = await getItems({
     },
     fields: [
       "*",
+      "blocks.*",
+      "video_foreground.*",
+      "video_background.*",
       "blocks.item.*",
       "blocks.*.images.*",
+      "blocks.*.video_foreground.*",
+      "blocks.*.video_background.*",
+      "blocks.*.background_color.*",
+      "blocks.*.video.*",
       "blocks.*.images.item.*",
       "blocks.*.images.item.image.*",
+      "blocks.*.media.item.file.*",
     ],
     limit: 1,
   },

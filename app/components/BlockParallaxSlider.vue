@@ -2,21 +2,25 @@
   <div class="c-block-parallax-slider" ref="sliderRef">
     <div class="c-block-parallax-slider-media">
       <div
-        v-for="(media, index) in mediaItems"
+        v-for="(media, index) in item.media"
         :key="index"
         class="media-slot"
         :ref="(el) => (mediaRefs[index] = el)"
         :style="{ transform: `translateY(${parallaxOffsets[index]}px)` }"
       >
         <video
-          v-if="isVideo(media)"
-          :src="media"
+          v-if="media.item.file.type.startsWith('video')"
+          :src="`https://dev-limbo-lite-be.azurewebsites.net/assets/${media.item.file.id}`"
           autoplay
           muted
           loop
           class="media-item"
         />
-        <img v-else :src="media" class="media-item" />
+        <img
+          v-else
+          :src="`https://dev-limbo-lite-be.azurewebsites.net/assets/${media.item.file.id}`"
+          class="media-item"
+        />
       </div>
     </div>
   </div>
@@ -34,17 +38,6 @@ const initialPositions = [200, 1100, -200];
 const parallaxOffsets = ref([...initialPositions]);
 
 const isInView = ref(false);
-
-const mediaItems = ref([
-  "/assets/testslider/forside-mobil.jpg",
-  "/assets/testslider/artist-mobil.png",
-  "/assets/testslider/artister-video-mobil.mp4",
-]);
-
-// check if file is video
-const isVideo = (src) => {
-  return /\.(mp4|webm|ogg|mov)$/i.test(src);
-};
 
 const handleScroll = () => {
   if (!isInView.value || !sliderRef.value) return;
@@ -114,6 +107,7 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   align-items: center;
+  z-index: 2;
 }
 
 .media-item {
