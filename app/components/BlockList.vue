@@ -1,11 +1,13 @@
 <template>
-  <div v-for="(block, index) in blocks" :key="index" class="mt-10">
-    <Component
-      :is="block.collection.charAt(0).toUpperCase() + block.collection.slice(1)"
-      :item="block.item"
-    />
-  </div>
+  <Component
+    v-for="(block, index) in blocks"
+    :key="index"
+    :is="block.collection.charAt(0).toUpperCase() + block.collection.slice(1)"
+    :item="block.item"
+    :is-last-block="index === blocks.length - 1"
+  />
 </template>
+
 <script>
 import {
   BlockRichText,
@@ -13,10 +15,13 @@ import {
   BlockVideo,
   BlockButton,
   BlockCustomElement,
-  DecorativeVesterland,
-  ParallaxSliderVesterland,
-  PageHeroVesterland,
+  BlockDecorative,
+  BlockParallaxCarousel,
+  BlockParallaxSlider,
+  BlockVesterlandTitle,
+  BlockParallaxVideo,
 } from "#components";
+
 export default {
   components: {
     BlockRichText,
@@ -24,9 +29,11 @@ export default {
     BlockVideo,
     BlockButton,
     BlockCustomElement,
-    DecorativeVesterlandVesterland,
-    ParallaxSliderVesterland,
-    PageHeroVesterland,
+    BlockDecorative,
+    BlockParallaxCarousel,
+    BlockParallaxSlider,
+    BlockVesterlandTitle,
+    BlockParallaxVideo,
   },
   props: {
     blocks: Array,
