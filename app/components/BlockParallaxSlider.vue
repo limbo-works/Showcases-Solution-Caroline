@@ -16,10 +16,12 @@
           loop
           class="media-item"
         />
-        <img
+        <NuxtPicture
           v-else
+          loading="lazy"
+          class="media-item media-item-image"
           :src="`https://dev-limbo-lite-be.azurewebsites.net/assets/${media.item.file.id}`"
-          class="media-item"
+          sizes="sm:80vw md:40vw lg:15vw"
         />
       </div>
     </div>
@@ -89,6 +91,7 @@ onMounted(() => {
   height: 140vh;
   position: relative;
   background-color: #f04f41;
+  overflow: hidden;
 }
 
 .c-block-parallax-slider-media {
@@ -107,10 +110,21 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 2;
+  z-index: 3;
+  overflow: hidden;
 }
 
 .media-item {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-item-image {
+  display: block;
+}
+
+.media-item-image :deep(img) {
   width: 100%;
   height: 100%;
   object-fit: cover;
