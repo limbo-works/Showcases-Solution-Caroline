@@ -11,16 +11,11 @@
 </template>
 
 <script>
-import {
-  BlockDecorative,
-  BlockBgColors,
-  BlockVesterlandTitle,
-} from "#components";
+import { BlockDecorative, BlockVesterlandTitle } from "#components";
 
 export default {
   components: {
     BlockDecorative,
-    BlockBgColors,
     BlockVesterlandTitle,
   },
   props: {
