@@ -8,7 +8,9 @@
         `c-decorative-elements__item--color-${rect.color}`,
       ]"
       :style="{
-        transform: `translateX(${rect.x + scrollOffset * rect.parallax}px)`,
+        '--x-position': typeof rect.x === 'number' ? `${rect.x}vw` : rect.x,
+        '--parallax-factor': rect.parallax,
+        '--scroll-offset': `${scrollOffset}px`,
         top: `${rect.y}vh`,
         width: `${rect.width}vh`,
         height: `${rect.height}vh`,
@@ -21,7 +23,7 @@
 const rectangles = ref([
   {
     color: "pink",
-    x: -600,
+    x: -50,
     y: 22,
     width: 36,
     height: 9,
@@ -29,7 +31,7 @@ const rectangles = ref([
   },
   {
     color: "blue",
-    x: -1400,
+    x: -130,
     y: 36,
     width: 33,
     height: 2,
@@ -37,7 +39,7 @@ const rectangles = ref([
   },
   {
     color: "green",
-    x: -1275,
+    x: -120,
     y: 38,
     width: 33,
     height: 5.6,
@@ -45,7 +47,7 @@ const rectangles = ref([
   },
   {
     color: "red",
-    x: -1600,
+    x: -150,
     y: 60,
     width: 10,
     height: 5,
@@ -53,7 +55,7 @@ const rectangles = ref([
   },
   {
     color: "red",
-    x: -750,
+    x: -65,
     y: 70,
     width: 20,
     height: 8,
@@ -63,7 +65,7 @@ const rectangles = ref([
 
 const container = ref(null);
 const isInView = ref(false);
-const scrollOffset = ref(-1500);
+const scrollOffset = ref(-1000);
 
 const handleScroll = () => {
   if (!isInView.value || !container.value) return;
@@ -71,19 +73,20 @@ const handleScroll = () => {
   const rect = container.value.getBoundingClientRect();
   const viewportHeight = window.innerHeight;
 
-  const startThreshold = viewportHeight * 0.4;
-  const endThreshold = viewportHeight * -0.6;
+  const startThreshold = viewportHeight * 1.8;
+  const endThreshold = viewportHeight * -0.9;
 
   const scrollProgress = Math.max(
     0,
     Math.min(1, (startThreshold - rect.top) / (startThreshold - endThreshold))
   );
 
-  scrollOffset.value = scrollProgress * window.innerWidth * 2 - 500;
+  scrollOffset.value =
+    scrollProgress * window.innerWidth * 2 - window.innerWidth;
 };
 
 onMounted(() => {
-  scrollOffset.value = -window.innerWidth - 500;
+  scrollOffset.value = -window.innerWidth;
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -111,7 +114,7 @@ onMounted(() => {
 .c-decorative-elements {
   position: relative;
   width: 100%;
-  height: 90vh;
+  height: 110vh;
   overflow: hidden;
   pointer-events: none;
   background-color: white;
@@ -120,6 +123,13 @@ onMounted(() => {
 .c-decorative-elements__item {
   position: fixed;
   z-index: 1000;
+  transform: translateX(
+    calc(
+      var(--x-position, 0vw) +
+        (var(--scroll-offset, 0px) * var(--parallax-factor, 1)) * 1.5
+    )
+  );
+  will-change: transform;
 }
 
 .c-decorative-elements__item--color-blue {
