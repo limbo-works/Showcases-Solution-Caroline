@@ -1,17 +1,14 @@
 <template>
   <div class="c-block-page-hero c-block-page-footer">
     <template v-if="hasContent">
-      <!-- left title -->
       <h1 class="c-block-page-hero__title c-block-page-hero__title--left">
         {{ item?.title_hero }}
       </h1>
 
-      <!-- right title -->
       <h1 class="c-block-page-hero__title c-block-page-hero__title--right">
         {{ item?.title_hero }}
       </h1>
 
-      <!-- button -->
       <a
         v-if="item?.button_url"
         :href="item.button_url"
