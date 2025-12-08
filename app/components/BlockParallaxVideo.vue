@@ -10,9 +10,8 @@
       muted
       class="c-block-parallax-video__video"
       :src="`https://dev-limbo-lite-be.azurewebsites.net/assets/${item.video?.id}`"
-      sizes="sm:10vw md:15vw lg:15vw"
       :style="{
-        transform: `translate(-50%, calc(-50% + ${parallaxOffset}px))`,
+        transform: `translateY(max(0px, calc(20% + ${parallaxOffset}px)))`,
       }"
     ></video>
   </div>
@@ -45,9 +44,9 @@ const handleScroll = () => {
       (window.innerHeight - rect.top) / (window.innerHeight + rect.height)
     )
   );
-  const baseOffset = 150;
+  const baseOffset = 600;
   parallaxOffset.value =
-    baseOffset + -scrollProgress * window.innerHeight * 0.3;
+    baseOffset + -scrollProgress * window.innerHeight * 1.8;
 };
 
 onMounted(() => {
@@ -73,22 +72,24 @@ onMounted(() => {
 });
 </script>
 
-<style>
+<style lang="postcss">
 .c-block-parallax-video {
   position: relative;
   width: 100%;
-  height: 100vh;
+  padding-top: 10vh;
+  padding-bottom: 10vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .c-block-parallax-video__video {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+  max-width: 90vw;
+  max-height: 80vh;
   width: auto;
-  height: 75%;
-  transform: translate(-50%, -50%);
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   z-index: 2;
 }
 </style>
