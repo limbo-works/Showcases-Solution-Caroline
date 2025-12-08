@@ -1,11 +1,9 @@
 <template>
   <div>
     <BlockPageHero :item="pageData" />
-
-    <div class="page-wrapper relative">
+    <div class="page-wrapper">
       <BlockList :blocks="blocks" />
     </div>
-
     <BlockPageFooter :item="pageData" />
   </div>
 </template>
