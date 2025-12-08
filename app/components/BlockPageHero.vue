@@ -32,14 +32,18 @@
       {{ item?.title_hero }}
     </h1>
 
-    <a
-      v-if="item?.button_url"
-      :href="item.button_url"
-      class="c-block-page-hero__button"
-      rel="noopener noreferrer"
-    >
-      {{ item?.button_label }}
-    </a>
+    <div class="relative mt-auto w-full">
+      <div class="absolute h-50vh pt-50px w-full -mt-12vh">
+        <a
+          v-if="item?.button_url"
+          :href="item.button_url"
+          class="c-block-page-hero__button"
+          rel="noopener noreferrer"
+        >
+          {{ item?.button_label }}
+        </a>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -99,7 +103,7 @@ const foregroundVideoId = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2;
+  z-index: 10;
 }
 
 .c-block-page-hero__video {
@@ -161,7 +165,8 @@ const foregroundVideoId = computed(() => {
 }
 
 .c-block-page-hero__button {
-  position: absolute;
+  position: sticky;
+  display: block;
   z-index: 3;
   color: white;
   background-color: transparent;
@@ -169,9 +174,10 @@ const foregroundVideoId = computed(() => {
   cursor: pointer;
   font-size: var(--font-size-base);
   text-decoration-line: underline;
-  bottom: 6%;
+  top: 50px;
   left: 50%;
-  transform: translateX(-50%);
+  width: fit-content;
+  translate: -50%;
 }
 
 .c-block-page-hero__title--left {
