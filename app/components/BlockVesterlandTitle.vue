@@ -90,6 +90,7 @@ function onScroll(entry = null) {
   width: 100vw;
   z-index: 1;
   margin-top: var(--dynamic-margin-top);
+  margin-bottom: -1px;
 }
 
 .c-vesterland-title__image {
