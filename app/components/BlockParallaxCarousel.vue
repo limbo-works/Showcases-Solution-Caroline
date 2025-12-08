@@ -46,7 +46,9 @@ const getTransform = (rowIndex) => {
 
   // first row (index 0) scrolls left, (odd rows scroll right, even rows scroll left)
   const isLeftScroll = rowIndex % 2 === 0;
-  const baseOffset = rowIndex === 0 ? 100 : -1500;
+  const isMobile = window.innerWidth < 920;
+  const multiplier = isMobile ? 3.2 : 1.4;
+  const baseOffset = rowIndex === 0 ? 100 : -window.innerWidth * multiplier;
 
   return isLeftScroll
     ? -scrollY.value * 0.3 + baseOffset
@@ -59,7 +61,6 @@ const checkViewport = () => {
   const rect = sliderRef.value.getBoundingClientRect();
   const windowHeight = window.innerHeight;
 
-  // check if element is in viewport
   isInViewport.value = rect.top < windowHeight && rect.bottom > 0;
 };
 
@@ -84,8 +85,7 @@ onUnmounted(() => {
   flex-direction: column;
   overflow: hidden;
   gap: 2rem;
-  padding-block: 5vh;
-  height: min(100vh, fit-content);
+  padding-block: 10vh;
   min-width: 100vw;
   background-color: white;
 }
