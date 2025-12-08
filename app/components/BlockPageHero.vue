@@ -24,17 +24,14 @@
         sizes="sm:10vw md:15vw lg:15vw"
       ></video>
     </div>
-    <!-- left title -->
     <h1 class="c-block-page-hero__title c-block-page-hero__title--left">
       {{ item?.title_hero }}
     </h1>
 
-    <!-- right title -->
     <h1 class="c-block-page-hero__title c-block-page-hero__title--right">
       {{ item?.title_hero }}
     </h1>
 
-    <!-- button -->
     <a
       v-if="item?.button_url"
       :href="item.button_url"
@@ -105,6 +102,12 @@ const foregroundVideoId = computed(() => {
   z-index: 2;
 }
 
+.c-block-page-hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .c-block-page-hero__video-container {
   position: absolute;
   top: 0;
@@ -121,27 +124,30 @@ const foregroundVideoId = computed(() => {
 .c-block-page-hero__video-container:nth-child(2) {
   z-index: 2;
   display: flex;
-  top: 7%;
   justify-content: center;
-}
-
-.c-block-page-hero__video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  align-items: center;
 }
 
 .c-block-page-hero__video--background {
   filter: blur(10px);
-  transform: scale(1.5);
-  margin: -5%;
+  transform: scale(1.1);
+  width: 100vw;
+  height: 100vh;
 }
 
 .c-block-page-hero__video--foreground .c-block-page-hero__video {
-  width: 1100px;
-  height: 600px;
+  width: 90vw;
+  height: 50vw;
+  max-width: none;
   object-fit: cover;
   z-index: 1000;
+}
+
+@media (min-width: 920px) {
+  .c-block-page-hero__video--foreground .c-block-page-hero__video {
+    width: 82vw;
+    height: 40vw;
+  }
 }
 
 .c-block-page-hero__title {
@@ -149,40 +155,62 @@ const foregroundVideoId = computed(() => {
   z-index: 3;
   color: white;
   text-align: center;
-  font-family: "moderat", sans-serif;
-  font-weight: 200;
-  text-transform: uppercase;
-  font-size: 18px;
+  font-size: var(--font-size-base);
   line-height: 1.2;
   white-space: pre-line;
 }
 
-.c-block-page-hero__title--left {
-  left: -2%;
-  top: 50%;
-  transform: translateY(-50%) rotate(-90deg);
-}
-
-.c-block-page-hero__title--right {
-  right: -2%;
-  top: 50%;
-  transform: translateY(-50%) rotate(90deg);
-  transform-origin: center;
-}
-
 .c-block-page-hero__button {
   position: absolute;
-  font-family: "Moderat", sans-serif;
   z-index: 3;
   color: white;
   background-color: transparent;
   border: none;
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--font-size-base);
   text-decoration-line: underline;
-  text-transform: uppercase;
   bottom: 6%;
   left: 50%;
   transform: translateX(-50%);
+}
+
+.c-block-page-hero__title--left {
+  left: -2%;
+  bottom: 12%;
+  transform: rotate(-90deg);
+}
+
+.c-block-page-hero__title--right {
+  right: -2%;
+  bottom: 12%;
+  transform: rotate(90deg);
+}
+
+@media (min-width: 920px) {
+  .c-block-page-hero__title--left {
+    left: -2vw;
+    bottom: 50%;
+  }
+
+  .c-block-page-hero__title--right {
+    right: -2vw;
+    bottom: 50%;
+  }
+}
+
+@media (min-width: 1660px) {
+  .c-block-page-hero__title--left {
+    left: -2%;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%) rotate(-90deg);
+  }
+
+  .c-block-page-hero__title--right {
+    right: -2%;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%) rotate(90deg);
+  }
 }
 </style>
