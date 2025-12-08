@@ -88,30 +88,42 @@ onMounted(() => {
 <style scoped>
 .c-block-parallax-slider {
   width: 100vw;
-  height: 140vh;
+  height: 100vh;
   position: relative;
   background-color: #f04f41;
   overflow: hidden;
+
+  @media (min-width: 768px) {
+    height: 130vh;
+  }
 }
 
 .c-block-parallax-slider-media {
   display: flex;
-  justify-content: space-between;
+  gap: 1rem;
   align-items: center;
   height: 100%;
   padding-top: 30vh;
   max-width: min(1200px, 80vw);
   margin-inline: auto;
+
+  @media (min-width: 768px) {
+    justify-content: space-between;
+  }
 }
 
 .media-slot {
-  width: 22%;
+  width: 50%;
   aspect-ratio: 260 / 520;
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 3;
   overflow: hidden;
+
+  @media (min-width: 768px) {
+    width: 22%;
+  }
 }
 
 .media-item {
