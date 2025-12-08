@@ -1,0 +1,42 @@
+:root {
+  --font-family-base: "moderat", sans-serif;
+  --font-weight-light: 200;
+  --font-weight-normal: 400;
+  --text-transform-upper: uppercase;
+
+  --font-size-base: 12px;
+}
+
+@media (min-width: 920px) {
+  :root {
+    --font-size-base: 16px;
+  }
+}
+
+@media (min-width: 1660px) {
+  :root {
+    --font-size-base: 18px;
+  }
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-light);
+  text-transform: var(--text-transform-upper);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span,
+div {
+  font-family: inherit;
+  font-weight: inherit;
+  text-transform: inherit;
+}
