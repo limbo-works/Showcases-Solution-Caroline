@@ -1,6 +1,5 @@
 <template>
-  <PageLayoutShowcase class="d-article-page" v-bind="{ ...page }">
-  </PageLayoutShowcase>
+  <PageLayoutShowcase class="d-article-page" v-bind="{ ...page }" />
 </template>
 
 <script setup>
@@ -22,8 +21,6 @@ const res = await getItems({
       "video_background.*",
       "blocks.item.*",
       "blocks.*.images.*",
-      "blocks.*.video_foreground.*",
-      "blocks.*.video_background.*",
       "blocks.*.background_color.*",
       "blocks.*.video.*",
       "blocks.*.images.item.*",
