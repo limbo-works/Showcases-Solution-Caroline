@@ -11,6 +11,7 @@
     />
   </div>
 </template>
+
 <script>
 import {
   BlockRichText,
@@ -18,8 +19,13 @@ import {
   BlockVideo,
   BlockButton,
   BlockCustomElement,
-  AnimationVesterland,
+  BlockDecorative,
+  BlockParallaxCarousel,
+  BlockParallaxSlider,
+  BlockVesterlandTitle,
+  BlockParallaxVideo,
 } from "#components";
+
 export default {
   components: {
     BlockRichText,
@@ -27,7 +33,11 @@ export default {
     BlockVideo,
     BlockButton,
     BlockCustomElement,
-    AnimationVesterland,
+    BlockDecorative,
+    BlockParallaxCarousel,
+    BlockParallaxSlider,
+    BlockVesterlandTitle,
+    BlockParallaxVideo,
   },
   props: {
     blocks: Array,

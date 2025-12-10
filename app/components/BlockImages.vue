@@ -12,7 +12,6 @@
         sizes="sm:100vw md:50vw lg:30vw"
       />
     </div>
-    <pre>{{ item }}</pre>
   </div>
 </template>
 

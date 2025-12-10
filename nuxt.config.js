@@ -1,5 +1,4 @@
 import { fileURLToPath } from "node:url";
-
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
@@ -25,4 +24,5 @@ export default defineNuxtConfig({
   directus: {
     url: "https://dev-limbo-lite-be.azurewebsites.net/",
   },
+  css: [fileURLToPath(new URL("./app/assets/css/main.css", import.meta.url))],
 });

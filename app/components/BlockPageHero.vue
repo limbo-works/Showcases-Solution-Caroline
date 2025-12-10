@@ -1,34 +1,39 @@
 <template>
   <div class="c-block-page-hero">
-    <div class="c-block-page-hero__container">
+    <div class="c-block-page-hero__video-container" v-if="backgroundVideoId">
       <video
-        v-if="backgroundVideoId"
         autoplay
         loop
         muted
-        class="c-block-page-hero__container__video c-block-page-hero__container__video--background"
+        class="c-block-page-hero__video c-block-page-hero__video--background"
         :src="`https://dev-limbo-lite-be.azurewebsites.net/assets/${backgroundVideoId}`"
         sizes="sm:10vw md:15vw lg:15vw"
-      />
-      <h1 class="c-block-page-hero__title c-block-page-hero__title--left">
-        {{ item?.title_hero }}
-      </h1>
+      ></video>
+    </div>
+
+    <div
+      class="c-block-page-hero__video-container c-block-page-hero__video--foreground"
+      v-if="foregroundVideoId"
+    >
       <video
-        v-if="foregroundVideoId"
         autoplay
         loop
         muted
-        class="c-block-page-hero__container__video c-block-page-hero__container__video--foreground"
+        class="c-block-page-hero__video"
         :src="`https://dev-limbo-lite-be.azurewebsites.net/assets/${foregroundVideoId}`"
         sizes="sm:10vw md:15vw lg:15vw"
-      />
-      <h1 class="c-block-page-hero__title c-block-page-hero__title--right">
-        {{ item?.title_hero }}
-      </h1>
+      ></video>
     </div>
+    <h1 class="c-block-page-hero__title c-block-page-hero__title--left">
+      {{ item?.title_hero }}
+    </h1>
+
+    <h1 class="c-block-page-hero__title c-block-page-hero__title--right">
+      {{ item?.title_hero }}
+    </h1>
 
     <div class="relative mt-auto w-full">
-      <div class="absolute h-65vh pt-50px w-full -mt-14vh pointer-events-none">
+      <div class="absolute h-50vh pt-50px w-full -mt-12vh">
         <a
           v-if="item?.button_url"
           :href="item.button_url"
@@ -101,52 +106,54 @@ const foregroundVideoId = computed(() => {
   z-index: 10;
 }
 
-/*
-padding: 
-flex grow
-video full width and height, element full width and height (like in the ParallaxVideo
-curve instead of ease in and out
-div, with text, video, text, and then the padding top and bottom to make it scale.
-Then the button gets)
-*/
-
 .c-block-page-hero__video {
-  width: auto;
-  height: 100vh;
-  padding-top: 10vh;
-  padding-bottom: 10vh;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.c-block-page-hero__container {
+.c-block-page-hero__video-container {
   position: absolute;
-  width: 100vw;
-  height: 100vh;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
-.c-block-page-hero__container:first-child {
+.c-block-page-hero__video-container:first-child {
   z-index: 1;
 }
 
-.c-block-page-hero__container:nth-child(2) {
+.c-block-page-hero__video-container:nth-child(2) {
   z-index: 2;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.c-block-page-hero__video--foreground {
-  max-width: 100vw;
-  max-height: 100vw;
-}
-
 .c-block-page-hero__video--background {
   filter: blur(10px);
-  transform: scale(1.3);
+  transform: scale(1.1);
   width: 100vw;
   height: 100vh;
 }
 
-/* other -------------------------------- */
+.c-block-page-hero__video--foreground .c-block-page-hero__video {
+  width: 90vw;
+  height: 50vw;
+  max-width: none;
+  object-fit: cover;
+  z-index: 1000;
+}
+
+@media (min-width: 920px) {
+  .c-block-page-hero__video--foreground .c-block-page-hero__video {
+    width: 82vw;
+    height: 40vw;
+  }
+}
+
 .c-block-page-hero__title {
   position: absolute;
   z-index: 3;
@@ -171,7 +178,6 @@ Then the button gets)
   left: 50%;
   width: fit-content;
   translate: -50%;
-  pointer-events: auto;
 }
 
 .c-block-page-hero__title--left {
