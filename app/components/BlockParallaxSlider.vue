@@ -38,7 +38,6 @@ const mediaRefs = ref([]);
 
 const initialPositions = [200, 1100, -200];
 const parallaxOffsets = ref([...initialPositions]);
-
 const isInView = ref(false);
 
 const handleScroll = () => {

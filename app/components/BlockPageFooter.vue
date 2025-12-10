@@ -12,7 +12,7 @@
       <a
         v-if="item?.button_url"
         :href="item.button_url"
-        class="c-block-page-hero__button"
+        class="c-block-page-footer__button"
         rel="noopener noreferrer"
       >
         {{ item?.button_label }}
@@ -46,5 +46,15 @@ const hasContent = computed(() => {
   justify-content: center;
   z-index: 2;
   background-color: rgb(0, 110, 182);
+}
+
+.c-block-page-footer__button {
+  position: absolute;
+  color: white;
+  cursor: pointer;
+  text-decoration-line: underline;
+  left: 50%;
+  translate: -50%;
+  bottom: 3rem;
 }
 </style>

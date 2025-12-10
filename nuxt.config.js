@@ -6,6 +6,15 @@ export default defineNuxtConfig({
   modules: ["@unocss/nuxt", "@nuxt/image", "nuxt-directus"],
   app: {
     head: {
+      link: [
+        {
+          rel: "preload",
+          href: "/fonts/Moderat-Regular.otf",
+          as: "font",
+          type: "font/otf",
+          crossorigin: "anonymous",
+        },
+      ],
       meta: [{ name: "format-detection", content: "telephone=no" }],
       htmlAttrs: {
         lang: "en",

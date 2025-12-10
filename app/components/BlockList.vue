@@ -1,11 +1,15 @@
 <template>
-  <Component
-    v-for="(block, index) in blocks"
-    :key="index"
-    :is="block.collection.charAt(0).toUpperCase() + block.collection.slice(1)"
-    :item="block.item"
-    :is-last-block="index === blocks.length - 1"
-  />
+  <div class="c-block-list">
+    <Component
+      v-for="(block, index) in blocks"
+      :key="index"
+      :is="block.collection.charAt(0).toUpperCase() + block.collection.slice(1)"
+      :item="block.item"
+      :is-last-block="index === blocks.length - 1"
+      :is-first="index === 0"
+      :class="[`c-block-list__block-index--${index}`]"
+    />
+  </div>
 </template>
 
 <script>
