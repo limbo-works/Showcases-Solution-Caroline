@@ -9,6 +9,9 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
   },
+  "engines": {
+		"node": "<22"
+	},
   "dependencies": {
     "@nuxt/image": "1.11.0",
     "nuxt": "^4.1.3",
