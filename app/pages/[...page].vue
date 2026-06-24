@@ -1,47 +1,12 @@
 <template>
-  <PageLayoutShowcase class="d-article-page" v-bind="{ ...page }" />
+    <PageLayoutShowcase class="d-article-page" v-bind="{ blocks }" />
 </template>
 
 <script setup>
-const { getItems } = useDirectusItems();
 const route = useRoute();
+const { data, status, error, refresh, clear } = await useFetch(
+    `https://localhost:44304/umbraco/delivery/api/v2/content/item/${route.path}`,
+);
 
-const res = await getItems({
-  collection: "pages",
-  params: {
-    filter: {
-      slug: {
-        _eq: route.params.page[0],
-      },
-    },
-    fields: [
-      "*",
-      "blocks.*",
-      "video_foreground.*",
-      "video_background.*",
-      "blocks.item.*",
-      "blocks.*.images.*",
-      "blocks.*.background_color.*",
-      "blocks.*.video.*",
-      "blocks.*.images.item.*",
-      "blocks.*.images.item.image.*",
-      "blocks.*.media.item.file.*",
-    ],
-    limit: 1,
-  },
-});
-
-const page = res[0];
-console.log(page);
-
-if (!page) {
-  throw createError({
-    statusCode: 404,
-    statusMessage: "Page Not Found",
-  });
-}
-
-useHead({
-  title: page?.title || "Page",
-});
+const blocks = computed(() => data.value?.properties?.blocks?.items || []);
 </script>
